@@ -1,4 +1,4 @@
-:root{--teal:#2b6b78;--teal-d:#1f525c;--gold:#d4b25c;--ink:#1d3a40;--muted:#5f7276;--bg:#fff;--alt:#f4f1ea;--border:#e6e1d4}
+:root{--teal:#1a4fa3;--teal-d:#12357a;--gold:#d4b25c;--ink:#1a2540;--muted:#5b6478;--bg:#fff;--alt:#f3f6fc;--border:#dde4f2}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}ul{list-style:none}
 
 /* Add your own photo as hero.jpg in the same folder */
 .hero{min-height:88vh;display:flex;align-items:center;padding:110px 0 150px;color:#fff;
- background:linear-gradient(90deg,rgba(20,45,40,.8),rgba(20,45,40,.25)),url('hero.jpg') center/cover,linear-gradient(135deg,#3a6b4c,#8a9a5b 60%,#c9b36a)}
+ background:linear-gradient(90deg,rgba(10,25,60,.8),rgba(10,25,60,.25)),url('hero.jpg') center/cover,linear-gradient(135deg,#12357a,#1a4fa3 60%,#4a7fd6)}
 .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:500;max-width:760px}
 .hero p{font-weight:600;font-size:1.1rem;margin:1rem 0 1.8rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem}
@@ -160,7 +160,7 @@ select:focus{outline:none;border-color:var(--teal)}
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,rgba(20,45,50,.65),rgba(20,45,50,.35));
+  background:linear-gradient(90deg,rgba(10,25,60,.65),rgba(10,25,60,.35));
 }
 
 
@@ -180,20 +180,20 @@ select:focus{outline:none;border-color:var(--teal)}
 /* ==========================================================
    DARK MODE  (variables change when <html data-theme="dark">)
    ========================================================== */
-html[data-theme="dark"]{--bg:#0e1a1d;--alt:#142428;--ink:#e8f0f1;--muted:#9fb4b8;--border:#27393d;--teal:#5fb3c2;--teal-d:#0c2a31}
+html[data-theme="dark"]{--bg:#0b1326;--alt:#111c36;--ink:#e8eefb;--muted:#9fb0d0;--border:#24335a;--teal:#6f9cf0;--teal-d:#0a1a40}
 html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
-html[data-theme="dark"] .card,html[data-theme="dark"] .list li,html[data-theme="dark"] .member,html[data-theme="dark"] .cd-item,html[data-theme="dark"] .notice-list li{background:#182b30}
-html[data-theme="dark"] form,html[data-theme="dark"] .stats div{background:#182b30}
-html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#0e1a1d;color:var(--ink);border-color:var(--border)}
-html[data-theme="dark"] .section h2,html[data-theme="dark"] .card h3,html[data-theme="dark"] .list h3,html[data-theme="dark"] .event h3,html[data-theme="dark"] .stats strong{color:#7cc6d4}
-html[data-theme="dark"] .tab{color:#7cc6d4}
+html[data-theme="dark"] .card,html[data-theme="dark"] .list li,html[data-theme="dark"] .member,html[data-theme="dark"] .cd-item,html[data-theme="dark"] .notice-list li{background:#16244a}
+html[data-theme="dark"] form,html[data-theme="dark"] .stats div{background:#16244a}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#0b1326;color:var(--ink);border-color:var(--border)}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .card h3,html[data-theme="dark"] .list h3,html[data-theme="dark"] .event h3,html[data-theme="dark"] .stats strong{color:#8db3f5}
+html[data-theme="dark"] .tab{color:#8db3f5}
 html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab:hover{color:var(--teal-d)}
-html[data-theme="dark"] .contact-line a,html[data-theme="dark"] .more a{color:#7cc6d4}
+html[data-theme="dark"] .contact-line a,html[data-theme="dark"] .more a{color:#8db3f5}
 html[data-theme="dark"] .site-header{background:var(--teal-d)}
 html[data-theme="dark"] .nav-links{background:var(--teal-d)}
-html[data-theme="dark"] .footer{background:#081417}
-html[data-theme="dark"] .join{background:#0c2a31}
-html[data-theme="dark"] .page-hero{background:linear-gradient(135deg,#081417,#0c2a31)}
+html[data-theme="dark"] .footer{background:#060d1f}
+html[data-theme="dark"] .join{background:#0a1a40}
+html[data-theme="dark"] .page-hero{background:linear-gradient(135deg,#060d1f,#0a1a40)}
 
 /* ===== Language / theme buttons ===== */
 .tools{display:flex;gap:.4rem;margin-left:auto;align-items:center}
@@ -215,7 +215,7 @@ html.is-bn .nav-links{font-size:.82rem}
 .cd-time{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
 .cd-time b{display:block;font:700 1.7rem 'Cormorant Garamond',serif;color:var(--teal-d);background:var(--alt);padding:.3rem 0}
 .cd-time span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-html[data-theme="dark"] .cd-time b{color:var(--gold);background:#0e1a1d}
+html[data-theme="dark"] .cd-time b{color:var(--gold);background:#0b1326}
 
 /* ===== Notice board ===== */
 .notice-list{display:grid;gap:.7rem;margin-top:1.2rem}
@@ -260,7 +260,7 @@ html[data-theme="dark"] .cd-time b{color:var(--gold);background:#0e1a1d}
 .days li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .9rem;border-bottom:1px solid var(--border);font-size:.9rem}
 .days li:last-child{border-bottom:0}
 .days li span{color:var(--ink)}.days li b{color:var(--teal);white-space:nowrap}
-html[data-theme="dark"] .days li b{color:#7cc6d4}
+html[data-theme="dark"] .days li b{color:#8db3f5}
 
 /* ===== Countdown inside each event ===== */
 .event{align-items:flex-start}
@@ -273,8 +273,8 @@ html[data-theme="dark"] .days li b{color:#7cc6d4}
 .name-list li{counter-increment:n;background:var(--bg);border-left:4px solid var(--gold);padding:.7rem 1rem;color:var(--ink)}
 .name-list li::before{content:counter(n) ". ";color:var(--teal);font-weight:600}
 .section:not(.alt) .name-list li{background:var(--alt)}
-html[data-theme="dark"] .name-list li{background:#182b30}
-html[data-theme="dark"] .name-list li::before{color:#7cc6d4}
+html[data-theme="dark"] .name-list li{background:#16244a}
+html[data-theme="dark"] .name-list li::before{color:#8db3f5}
 
 /* ===== Round member photos (top 8 boxes) ===== */
 .member .avatar{position:relative;overflow:hidden;width:120px;height:120px}
