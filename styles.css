@@ -299,3 +299,19 @@ html[data-theme="dark"] .name-list li::before{color:#8db3f5}
 /* ===== YouTube Shorts (tall videos) ===== */
 .video.short .thumb{aspect-ratio:9/16;max-height:520px}
 .video.short .thumb iframe{aspect-ratio:9/16;max-height:520px}
+
+/* ===== Albums ===== */
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem}
+.albums[hidden],.album-view[hidden]{display:none}
+.album{border:0;padding:0;background:var(--bg);text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(10,30,80,.12);transition:transform .25s;border-bottom:4px solid var(--gold);font-family:inherit;color:var(--ink)}
+.album:hover{transform:translateY(-5px)}
+.album-cover{display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,var(--teal),var(--teal-d)) center/cover no-repeat;position:relative}
+.album-cover em{font-style:normal;font-size:2.8rem;opacity:.9;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.album strong{display:block;padding:.9rem 1rem .1rem;font:600 1.25rem 'Cormorant Garamond',serif;color:var(--teal)}
+.album small{display:block;padding:0 1rem 1rem;color:var(--muted);font-size:.85rem}
+.album-view h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--teal);margin:.8rem 0 1.2rem}
+.back{background:transparent;border:2px solid var(--gold);color:var(--teal);font:600 .9rem 'Open Sans','Noto Sans Bengali',sans-serif;padding:.5rem 1.1rem;cursor:pointer;transition:.2s}
+.back:hover{background:var(--gold);color:var(--teal-d)}
+html[data-theme="dark"] .album{background:#16244a}
+html[data-theme="dark"] .album strong,html[data-theme="dark"] .album-view h2,html[data-theme="dark"] .back{color:#8db3f5}
+html[data-theme="dark"] .back:hover{color:var(--teal-d)}

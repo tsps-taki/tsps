@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     img.addEventListener("error", () => img.closest(".photo").classList.add("missing")));
 
   /* Lightbox */
-  const items = [...document.querySelectorAll(".photo")];
+  let items = [...document.querySelectorAll(".photo")];
   const lb = document.getElementById("lightbox");
   const lbImg = lb.querySelector("img");
   const lbCap = lb.querySelector("figcaption");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "hidden";
   }
   const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
-  items.forEach((el, i) => el.addEventListener("click", () => open(i)));
+  document.querySelectorAll(".photo").forEach(el => el.addEventListener("click", () => { const v = el.closest(".album-view"); items = [...v.querySelectorAll(".photo")]; open(items.indexOf(el)); }));
   lb.querySelector(".lb-close").addEventListener("click", close);
   lb.querySelector(".lb-prev").addEventListener("click", () => open(idx - 1));
   lb.querySelector(".lb-next").addEventListener("click", () => open(idx + 1));
@@ -41,6 +41,40 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowLeft") open(idx - 1);
     if (e.key === "ArrowRight") open(idx + 1);
   });
+
+
+  /* ---------- Albums: list first, then the album contents ---------- */
+  const isBn = () => document.documentElement.classList.contains("is-bn");
+  const label = el => isBn() ? el.dataset.bn : el.dataset.en;
+  function applyAlbumLang() {
+    document.querySelectorAll("[data-en][data-bn]").forEach(el => { el.textContent = label(el); });
+    document.querySelectorAll(".album").forEach(al => {
+      const view = document.getElementById(al.dataset.album);
+      const n = view ? view.querySelectorAll(".photo, .video").length : 0;
+      const kind = al.dataset.album.startsWith("videos") ? (isBn() ? "টি ভিডিও" : (n === 1 ? "video" : "videos")) : (isBn() ? "টি ছবি" : (n === 1 ? "photo" : "photos"));
+      al.querySelector(".count").textContent = isBn() ? n.toLocaleString("bn-IN") + " " + kind : n + " " + kind;
+    });
+  }
+  function showAlbumList(panel) {
+    panel.querySelector(".albums").hidden = false;
+    panel.querySelectorAll(".album-view").forEach(v => v.hidden = true);
+  }
+  function showAlbum(id) {
+    const view = document.getElementById(id);
+    const panel = view.closest(".panel");
+    panel.querySelector(".albums").hidden = true;
+    panel.querySelectorAll(".album-view").forEach(v => v.hidden = v.id !== id);
+    items = [...view.querySelectorAll(".photo")];   // lightbox browses only this album
+    window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+  }
+  document.querySelectorAll(".album").forEach(al => al.addEventListener("click", () => showAlbum(al.dataset.album)));
+  document.querySelectorAll(".back").forEach(b => b.addEventListener("click", () => showAlbumList(b.closest(".panel"))));
+  // going to another tab always returns to its album list
+  tabs.forEach(t => t.addEventListener("click", () => panels.forEach(showAlbumList)));
+  // language button changes text: refresh album names/counts
+  document.getElementById("lang-btn")?.addEventListener("click", () => setTimeout(applyAlbumLang, 0));
+  applyAlbumLang();
+  setTimeout(applyAlbumLang, 50);
 
   /* Videos: load player only when clicked */
   document.querySelectorAll(".video").forEach(card => {

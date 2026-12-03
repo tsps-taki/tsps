@@ -57,25 +57,76 @@
           <button class="tab" role="tab" data-tab="videos" aria-selected="false">🎬 <span data-i18n="media.videos">Videos</span></button>
         </div>
 
-        <!-- PHOTOS: put your images in the "photos" folder and edit the src/alt below -->
+        <!-- ================= PHOTOS ================= -->
         <div id="photos" class="panel active">
-          <div class="gallery">
-            <button class="photo" data-caption="Durga Puja"><img src="photos/photo1.jpg" alt="Durga Puja" loading="lazy"><span>Durga Puja</span></button>
-            <button class="photo" data-caption="Saraswati Puja"><img src="photos/photo2.jpg" alt="Saraswati Puja" loading="lazy"><span>Saraswati Puja</span></button>
-            <button class="photo" data-caption="Cultural Programme"><img src="photos/photo4.jpg" alt="Cultural Programme" loading="lazy"><span>Cultural Programme</span></button>
+
+          <!-- Step 1: album list. To add an album, copy one <button class="album"> and change data-album and the text. -->
+          <div class="albums" data-level="albums">
+            <button class="album" data-album="photos-durga">
+              <span class="album-cover" style="background-image:url('photo1.jpg')"><em>📷</em></span>
+              <strong data-en="Durga Puja" data-bn="দুর্গা পুজো">Durga Puja</strong>
+              <small><span class="count"></span></small>
+            </button>
+            <button class="album" data-album="photos-charak">
+              <span class="album-cover" style="background-image:url('photo2.jpg')"><em>📷</em></span>
+              <strong data-en="Charak Puja" data-bn="চড়ক পুজো">Charak Puja</strong>
+              <small><span class="count"></span></small>
+            </button>
+            <button class="album" data-album="photos-cultural">
+              <span class="album-cover" style="background-image:url('photo4.jpg')"><em>📷</em></span>
+              <strong data-en="Event Photos" data-bn="অনুষ্ঠানের ছবি">Event Photos</strong>
+              <small><span class="count"></span></small>
+            </button>
+          </div>
+
+          <!-- Step 2: the photos inside each album. Photos are in the MAIN folder (photo1.jpg, photo2.jpg ...). -->
+          <div class="album-view" id="photos-durga" hidden>
+            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+            <h2 data-en="Durga Puja" data-bn="দুর্গা পুজো">Durga Puja</h2>
+            <div class="gallery">
+              <button class="photo" data-caption="Durga Puja"><img src="photo1.jpg" alt="Durga Puja" loading="lazy"><span>Durga Puja</span></button>
+            </div>
+          </div>
+          <div class="album-view" id="photos-charak" hidden>
+            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+            <h2 data-en="Charak Puja" data-bn="চড়ক পুজো">Charak Puja</h2>
+            <div class="gallery">
+              <button class="photo" data-caption="Charak Puja"><img src="photo2.jpg" alt="Charak Puja" loading="lazy"><span>Charak Puja</span></button>
+            </div>
+          </div>
+          <div class="album-view" id="photos-cultural" hidden>
+            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+            <h2 data-en="Event Photos" data-bn="অনুষ্ঠানের ছবি">Event Photos</h2>
+            <div class="gallery">
+              <button class="photo" data-caption="Event Photos"><img src="photo4.jpg" alt="Event Photos" loading="lazy"><span>Event Photos</span></button>
+            </div>
           </div>
         </div>
 
-        <!-- VIDEOS: use a YouTube video ID (the part after v= in the link) or a file in the "videos" folder -->
+        <!-- ================= VIDEOS ================= -->
         <div id="videos" class="panel">
-          <div class="gallery videos">
-            <article class="video" data-youtube="MpTbrvRq59M"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights</h3></article>
-            <article class="video" data-youtube="rTJ9phhCugM"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 2</h3></article>
-            <article class="video" data-youtube="PQQixM2XuhY"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 3</h3></article>
-            <article class="video short" data-youtube="Csm5zFnMEWk"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 4</h3></article>
-            <article class="video short" data-youtube="MtYwXXZte_I"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 5</h3></article>
-            <article class="video short" data-youtube="1V6f3S-ZTbE"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 6</h3></article>
-            <article class="video" data-file="videos/video1.mp4"><div class="thumb"><span class="play">▶</span></div><h3>Events</h3></article>
+
+          <!-- Step 1: album list -->
+          <div class="albums" data-level="albums">
+            <button class="album" data-album="videos-durga">
+              <span class="album-cover" style="background-image:url('https://img.youtube.com/vi/MpTbrvRq59M/hqdefault.jpg')"><em>🎬</em></span>
+              <strong data-en="Durga Puja Highlights" data-bn="দুর্গা পুজো হাইলাইটস">Durga Puja Highlights</strong>
+              <small><span class="count"></span></small>
+            </button>
+          </div>
+
+          <!-- Step 2: all videos inside the album. To add a video, copy one <article class="video"> line and paste your YouTube ID. -->
+          <div class="album-view" id="videos-durga" hidden>
+            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+            <h2 data-en="Durga Puja Highlights" data-bn="দুর্গা পুজো হাইলাইটস">Durga Puja Highlights</h2>
+            <div class="gallery videos">
+              <article class="video" data-youtube="MpTbrvRq59M"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights</h3></article>
+              <article class="video" data-youtube="rTJ9phhCugM"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 2</h3></article>
+              <article class="video" data-youtube="PQQixM2XuhY"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 3</h3></article>
+              <article class="video short" data-youtube="Csm5zFnMEWk"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 4</h3></article>
+              <article class="video short" data-youtube="MtYwXXZte_I"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 5</h3></article>
+              <article class="video short" data-youtube="1V6f3S-ZTbE"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights 6</h3></article>
+            </div>
           </div>
         </div>
       </div>
