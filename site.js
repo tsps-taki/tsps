@@ -33,6 +33,9 @@ const NOTICES = [
   { en: "Annual accounts report 2025–26 is now available.",
     bn: "বার্ষিক হিসাব ২০২৫–২৬ প্রকাশিত হয়েছে।",
     file: "accounts-2025-26.pdf" },
+  { en: "Committee list 2026–27 is now available.",
+    bn: "কমিটির তালিকা ২০২৬–২৭ প্রকাশিত হয়েছে।",
+    file: "thuba_station_para_committee_2026_2027.xlsx" },
   { en: "Puja meeting: date and time will be announced here.", bn: "পুজোর মিটিং: তারিখ ও সময় এখানে জানানো হবে।" }
 ];
 const SOCIAL = {
@@ -68,12 +71,14 @@ const BN = {
   "f.male": "পুরুষ", "f.female": "মহিলা", "f.other": "অন্যান্য", "f.dk": "জানি না", "f.submit": "জমা দিন",
   "f.email": "ইমেইল", "f.msg": "বার্তা", "f.send": "বার্তা পাঠান",
   "contact.kick": "যোগাযোগ করুন", "contact.h": "আমাদের সাথে যোগাযোগ", "contact.p": "প্রশ্ন, মতামত বা স্বেচ্ছাসেবক হতে চান? আমাদের লিখুন।",
-  "contact.addr": "থুবা স্টেশন পাড়া সমিতি, টাকি রোড, বসিরহাট, ৭৪৩৪২৯", "contact.phone": "ফোন নম্বর পরে যোগ করা হবে",
+  "contact.addr": "থুবা স্টেশন পাড়া সমিতি, টাকি রোড, টাকি, ৭৪৩৪২৯",
   "map.h": "আমাদের খুঁজে নিন",
   "media.h": "মিডিয়া", "media.p": "আমাদের উৎসব, খেলাধুলা ও পাড়ার জীবনের ছবি ও ভিডিও।", "media.photos": "ছবি", "media.videos": "ভিডিও",
   "com.h": "আমাদের কমিটি", "com.p": "যাঁরা আমাদের ক্লাবকে এগিয়ে নিয়ে যান।",
   "com.acash": "সহকারী কোষাধ্যক্ষ", "com.cult": "সাংস্কৃতিক সম্পাদক", "com.asec": "সহকারী সম্পাদক", "com.game": "ক্রীড়া সম্পাদক",
-  "com.exec": "কার্যনির্বাহী সদস্যবৃন্দ", "com.gwm": "সাধারণ কর্মী সদস্যবৃন্দ", "com.fexec": "মহিলা কার্যনির্বাহী সদস্যবৃন্দ", "com.adv": "উপদেষ্টা মণ্ডলী",
+  "com.exec": "সাধারণ কার্যনির্বাহী সদস্যবৃন্দ", "com.gwm": "সাধারণ কর্মী সদস্যবৃন্দ", "com.fexec": "মহিলা কার্যনির্বাহী সদস্যবৃন্দ", "com.adv": "উপদেষ্টা মণ্ডলী",
+  "com.audit": "অডিটর", "com.sport": "ক্রীড়া সম্পাদক",
+  "com.wm": "কর্মী সদস্যবৃন্দ", "com.deco": "পূজা প্রাঙ্গণ সজ্জাকারী",
   "com.pres": "সভাপতি", "com.sec": "সম্পাদক", "com.tre": "কোষাধ্যক্ষ", "com.vp": "সহ-সভাপতি", "com.name": "নাম লিখুন",
   "thanks.h": "ধন্যবাদ!", "thanks.p": "আপনার আবেদন আমরা পেয়েছি। খুব শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।", "thanks.btn": "প্রথম পাতায় ফিরুন",
   "footer": "সর্বস্বত্ব সংরক্ষিত।"
@@ -88,6 +93,7 @@ function applyLang(lang) {
     if (!el.dataset.en) el.dataset.en = el.innerHTML;
     el.innerHTML = lang === "bn" && BN[el.dataset.i18n] ? BN[el.dataset.i18n] : el.dataset.en;
   });
+  document.querySelectorAll("[data-name-en]").forEach(el => { el.textContent = lang === "bn" ? el.dataset.nameBn : el.dataset.nameEn; });
   const btn = document.getElementById("lang-btn");
   if (btn) btn.textContent = lang === "bn" ? "English" : "বাংলা";
   renderNotices(lang); renderCountdownNames(lang); renderEvents(lang);
@@ -109,7 +115,7 @@ function renderNotices(lang) {
   const bn = lang === "bn";
   box.innerHTML = NOTICES.map(n => {
     const detail = n.detail ? `<small class="detail">${bn ? n.detail.bn : n.detail.en}</small>` : "";
-    const dl = n.file ? `<a class="dl" href="${n.file}" download>⬇ ${bn ? "ডাউনলোড করুন (PDF)" : "Download PDF"}</a>` : "";
+    const dl = n.file ? `<a class="dl" href="${n.file}" download>⬇ ${bn ? "ডাউনলোড করুন" : "Download"}</a>` : "";
     return `<li><span>📌 ${bn ? n.bn : n.en}</span>${detail}${dl}</li>`;
   }).join("");
 }

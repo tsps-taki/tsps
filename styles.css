@@ -295,3 +295,7 @@ html[data-theme="dark"] .name-list li::before{color:#8db3f5}
 .notice-list .detail{color:var(--muted);font-size:.85rem;line-height:1.5}
 .notice-list .dl{display:inline-block;margin-top:.3rem;background:var(--gold);color:var(--teal-d);font-weight:600;font-size:.85rem;padding:.5rem 1rem;border-radius:3px;transition:.2s}
 .notice-list .dl:hover{background:var(--teal);color:#fff}
+
+/* ===== YouTube Shorts (tall videos) ===== */
+.video.short .thumb{aspect-ratio:9/16;max-height:520px}
+.video.short .thumb iframe{aspect-ratio:9/16;max-height:520px}
