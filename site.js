@@ -79,6 +79,7 @@ const BN = {
   "com.exec": "সাধারণ কার্যনির্বাহী সদস্যবৃন্দ", "com.gwm": "সাধারণ কর্মী সদস্যবৃন্দ", "com.fexec": "মহিলা কার্যনির্বাহী সদস্যবৃন্দ", "com.adv": "উপদেষ্টা মণ্ডলী",
   "com.audit": "অডিটর", "com.sport": "ক্রীড়া সম্পাদক",
   "com.wm": "কর্মী সদস্যবৃন্দ", "com.deco": "পূজা প্রাঙ্গণ সজ্জাকারী",
+  "dev.title": "ওয়েবসাইট তৈরির কাজ চলছে", "dev.msg": "এই ওয়েবসাইটটি এখনও তৈরির কাজ চলছে। কিছু তথ্য শীঘ্রই আপডেট করা হবে।", "dev.ok": "ঠিক আছে",
   "com.pres": "সভাপতি", "com.sec": "সম্পাদক", "com.tre": "কোষাধ্যক্ষ", "com.vp": "সহ-সভাপতি", "com.name": "নাম লিখুন",
   "thanks.h": "ধন্যবাদ!", "thanks.p": "আপনার আবেদন আমরা পেয়েছি। খুব শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।", "thanks.btn": "প্রথম পাতায় ফিরুন",
   "footer": "সর্বস্বত্ব সংরক্ষিত।"
@@ -168,11 +169,46 @@ function buildCountdown() {
   tick(); setInterval(tick, 1000);
 }
 
+
+/* ---------- "UNDER DEVELOPMENT" POP-UP (once per visit) ---------- */
+function showDevNotice() {
+  try { if (sessionStorage.getItem("devNoticeSeen")) return; } catch (e) {}
+  const bn = getLang() === "bn";
+  const t = {
+    title: ["Website under development", BN["dev.title"]],
+    msg:   ["This website is under development. Some information may be updated soon.", BN["dev.msg"]],
+    ok:    ["OK", BN["dev.ok"]]
+  };
+  const wrap = document.createElement("div");
+  wrap.id = "dev-notice";
+  wrap.setAttribute("role", "dialog");
+  wrap.setAttribute("aria-modal", "true");
+  wrap.innerHTML = `<div class="dev-box">
+      <div class="dev-icon">🚧</div>
+      <h2 data-i18n="dev.title" data-en="${t.title[0]}">${bn ? t.title[1] : t.title[0]}</h2>
+      <p data-i18n="dev.msg" data-en="${t.msg[0]}">${bn ? t.msg[1] : t.msg[0]}</p>
+      <button type="button" class="btn" data-i18n="dev.ok" data-en="${t.ok[0]}">${bn ? t.ok[1] : t.ok[0]}</button>
+    </div>`;
+  const close = () => {
+    wrap.remove();
+    document.removeEventListener("keydown", onKey);
+    try { sessionStorage.setItem("devNoticeSeen", "1"); } catch (e) {}
+  };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  wrap.querySelector("button").addEventListener("click", close);
+  wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+  document.addEventListener("keydown", onKey);
+  // wait for the 3-second logo screen to finish, if it is showing
+  const delay = document.getElementById("splash") ? 3700 : 400;
+  setTimeout(() => { document.body.appendChild(wrap); wrap.querySelector("button").focus(); }, delay);
+}
+
 /* ---------- START ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   buildCountdown();
   applyTheme(document.documentElement.getAttribute("data-theme") || "light");
   applyLang(getLang());
+  showDevNotice();
   document.getElementById("lang-btn")?.addEventListener("click", () => applyLang(getLang() === "bn" ? "en" : "bn"));
   document.getElementById("theme-btn")?.addEventListener("click", () =>
     applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
