@@ -1,4 +1,4 @@
-/* Uses FORM_ENDPOINT and CONTACT_EMAIL from script.js */
+/* Uses JOIN_ENDPOINT and CONTACT_EMAIL from script.js */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("join-form");
   const status = document.getElementById("join-status");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const d = Object.fromEntries(new FormData(form));
     if (d._gotcha) return;
 
-    if (!FORM_ENDPOINT) {
+    if (!JOIN_ENDPOINT) {
       const body = `New membership request\n\nName: ${d.name}\nPhone: ${d.phone}\nAddress: ${d.address}\nWhatsApp: ${d.whatsapp}\nGender: ${d.gender}\nDate of birth: ${d.date_of_birth}\nPIN code: ${d.pincode}\nBlood group: ${d.blood_group}`;
       location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Membership request: " + d.name)}&body=${encodeURIComponent(body)}`;
       status.textContent = "Opening your email app…"; status.className = "ok";
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     btn.disabled = true; btn.textContent = "Sending…";
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) });
+      const res = await fetch(JOIN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) });
       if (!res.ok) throw 0;
       location.href = "thanks.html";
     } catch { status.textContent = "Something went wrong. Please try again."; status.className = "fail"; }

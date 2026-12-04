@@ -1,7 +1,8 @@
 /* Contact form setup:
    A) Paste a Formspree (or similar) endpoint into FORM_ENDPOINT to receive messages by email.
    B) Leave it empty to open the visitor's email app, addressed to CONTACT_EMAIL. */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/xaejwpkr";   // Contact form (home page)
+const JOIN_ENDPOINT = "https://formspree.io/f/xrpkzydr";   // Join Our Club form
 const CONTACT_EMAIL = "you@example.com";
 
 document.addEventListener("DOMContentLoaded", () => {
