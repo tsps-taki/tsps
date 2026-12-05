@@ -18,12 +18,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const lb = document.getElementById("lightbox");
   const lbImg = lb.querySelector("img");
   const lbCap = lb.querySelector("figcaption");
-  let idx = 0;
+  let idx = 0, loadToken = 0;
   function open(i) {
     idx = (i + items.length) % items.length;
     const el = items[idx];
-    lbImg.src = el.querySelector("img").src;
+    const quick = el.dataset.medium || el.querySelector("img").src;   // small version shows instantly
+    lbImg.src = quick;
     lbImg.alt = el.dataset.caption;
+    const token = ++loadToken;
+    if (el.dataset.full) {                                           // then swap to the full-size photo
+      const big = new Image();
+      big.onload = () => { if (token === loadToken && !lb.hidden) lbImg.src = el.dataset.full; };
+      big.src = el.dataset.full;
+    }
     lbCap.textContent = el.dataset.caption;
     lb.classList.toggle("no-img", el.classList.contains("missing"));
     lb.hidden = false;
@@ -42,6 +49,32 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowRight") open(idx + 1);
   });
 
+
+  /* ---------- Download a photo straight from this site ---------- */
+  async function downloadPhoto(url, name, btn) {
+    const old = btn ? btn.innerHTML : "";
+    if (btn) btn.textContent = document.documentElement.classList.contains("is-bn") ? "ডাউনলোড হচ্ছে…" : "Downloading…";
+    try {
+      const r = await fetch(url, { mode: "cors" });
+      if (!r.ok) throw new Error("bad response");
+      const blob = await r.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name || "photo.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } catch (e) {
+      window.open(url, "_blank", "noopener");   // backup if the browser blocks a direct download
+    }
+    if (btn) btn.innerHTML = old;
+  }
+  const photoInfo = el => ({ url: el.dataset.full || el.querySelector("img").src, name: el.dataset.name || (el.dataset.caption || "photo") + ".jpg" });
+  lb.querySelector(".lb-dl").addEventListener("click", e => { const p = photoInfo(items[idx]); downloadPhoto(p.url, p.name, e.currentTarget); });
+  document.querySelectorAll(".photo .dlmini").forEach(m => {
+    const go = e => { e.stopPropagation(); e.preventDefault(); const p = photoInfo(m.closest(".photo")); downloadPhoto(p.url, p.name, null); };
+    m.addEventListener("click", go);
+    m.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") go(e); });
+  });
 
   /* ---------- Albums: list first, then the album contents ---------- */
   const isBn = () => document.documentElement.classList.contains("is-bn");
