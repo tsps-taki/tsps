@@ -88,20 +88,22 @@ document.addEventListener("DOMContentLoaded", () => {
       al.querySelector(".count").textContent = isBn() ? n.toLocaleString("bn-IN") + " " + kind : n + " " + kind;
     });
   }
-  function showAlbumList(panel) {
-    panel.querySelector(".albums").hidden = false;
-    panel.querySelectorAll(".album-view").forEach(v => v.hidden = true);
-  }
-  function showAlbum(id) {
-    const view = document.getElementById(id);
-    const panel = view.closest(".panel");
-    panel.querySelector(".albums").hidden = true;
+  const rootList = panel => panel.querySelector(":scope > .albums");
+  function showView(panel, id) {
+    rootList(panel).hidden = id !== "root";
     panel.querySelectorAll(".album-view").forEach(v => v.hidden = v.id !== id);
-    items = [...view.querySelectorAll(".photo")];   // lightbox browses only this album
+    if (id !== "root") items = [...document.getElementById(id).querySelectorAll(".photo")];   // viewer browses this folder only
     window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
   }
-  document.querySelectorAll(".album").forEach(al => al.addEventListener("click", () => showAlbum(al.dataset.album)));
-  document.querySelectorAll(".back").forEach(b => b.addEventListener("click", () => showAlbumList(b.closest(".panel"))));
+  const showAlbumList = panel => showView(panel, "root");
+  document.querySelectorAll(".album").forEach(al => al.addEventListener("click", () => {
+    const v = document.getElementById(al.dataset.album);
+    showView(v.closest(".panel"), al.dataset.album);
+  }));
+  document.querySelectorAll(".back").forEach(btn => btn.addEventListener("click", () => {
+    const v = btn.closest(".album-view");
+    showView(v.closest(".panel"), v.dataset.parent || "root");
+  }));
   // going to another tab always returns to its album list
   tabs.forEach(t => t.addEventListener("click", () => panels.forEach(showAlbumList)));
   // language button changes text: refresh album names/counts

@@ -60,16 +60,16 @@
         <!-- ================= PHOTOS ================= -->
         <div id="photos" class="panel active">
 
-          <!-- Step 1: album list. To add an album, copy one <button class="album"> and change data-album and the text. -->
+          <!-- LEVEL 1: festival folders -->
           <div class="albums" data-level="albums">
-            <button class="album" data-album="photos-durga">
-              <span class="album-cover" style="background-image:url('photo1.jpg')"><em>📷</em></span>
-              <strong data-en="Durga Puja" data-bn="দুর্গা পুজো">Durga Puja</strong>
+            <button class="album" data-album="f-charak">
+              <span class="album-cover" style="background-image:url('https://i.ibb.co/sd2fcfHg/IMG-20260414-115712-238.jpg')"><em>📷</em></span>
+              <strong data-en="Charak Puja" data-bn="চড়ক পুজো">Charak Puja</strong>
               <small><span class="count"></span></small>
             </button>
-            <button class="album" data-album="photos-charak">
-              <span class="album-cover" style="background-image:url('https://i.ibb.co/sd2fcfHg/IMG-20260414-115712-238.jpg')"><em>📷</em></span>
-              <strong data-en="Charak Puja 2026" data-bn="চড়ক পুজো ২০২৬">Charak Puja 2026</strong>
+            <button class="album" data-album="f-durga">
+              <span class="album-cover" style="background-image:url('photo1.jpg')"><em>📷</em></span>
+              <strong data-en="Durga Puja" data-bn="দুর্গা পুজো">Durga Puja</strong>
               <small><span class="count"></span></small>
             </button>
             <button class="album" data-album="photos-cultural">
@@ -79,16 +79,29 @@
             </button>
           </div>
 
-          <!-- Step 2: the photos inside each album. Photos are in the MAIN folder (photo1.jpg, photo2.jpg ...). -->
-          <div class="album-view" id="photos-durga" hidden>
-            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
-            <h2 data-en="Durga Puja" data-bn="দুর্গা পুজো">Durga Puja</h2>
-            <div class="gallery">
-              <button class="photo" data-caption="Durga Puja"><img src="photo1.jpg" alt="Durga Puja" loading="lazy"><span>Durga Puja</span></button>
-            </div>
+          <!-- LEVEL 2: year folders inside each festival. To add a year, copy one <button class="album"> inside the list. -->
+          <div class="album-view" id="f-charak" data-parent="root" hidden>
+            <button class="back" type="button"><span data-en="← Back" data-bn="← ফিরে যান">← Back</span></button>
+            <h2 data-en="Charak Puja" data-bn="চড়ক পুজো">Charak Puja</h2>
+            <div class="albums"><button class="album" data-album="photos-charak">
+              <span class="album-cover" style="background-image:url('https://i.ibb.co/sd2fcfHg/IMG-20260414-115712-238.jpg')"><em>📷</em></span>
+              <strong data-en="Charak Puja 2026" data-bn="চড়ক পুজো ২০২৬">Charak Puja 2026</strong>
+              <small><span class="count"></span></small>
+            </button></div>
           </div>
-          <div class="album-view" id="photos-charak" hidden>
-            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+          <div class="album-view" id="f-durga" data-parent="root" hidden>
+            <button class="back" type="button"><span data-en="← Back" data-bn="← ফিরে যান">← Back</span></button>
+            <h2 data-en="Durga Puja" data-bn="দুর্গা পুজো">Durga Puja</h2>
+            <div class="albums"><button class="album" data-album="photos-durga">
+              <span class="album-cover" style="background-image:url('photo1.jpg')"><em>📷</em></span>
+              <strong data-en="Durga Puja 2025" data-bn="দুর্গা পুজো ২০২৫">Durga Puja 2025</strong>
+              <small><span class="count"></span></small>
+            </button></div>
+          </div>
+
+          <!-- LEVEL 3: the photos -->
+          <div class="album-view" id="photos-charak" data-parent="f-charak" hidden>
+            <button class="back" type="button"><span data-en="← Back" data-bn="← ফিরে যান">← Back</span></button>
             <h2 data-en="Charak Puja 2026" data-bn="চড়ক পুজো ২০২৬">Charak Puja 2026</h2>
             <div class="gallery">
               <button class="photo" data-caption="Charak Puja 2026 – 1" data-medium="https://i.ibb.co/sd2fcfHg/IMG-20260414-115712-238.jpg" data-full="https://i.ibb.co/TxkfJfLw/IMG-20260414-115712-238.jpg" data-name="IMG-20260414-115712-238.jpg"><img src="https://i.ibb.co/sd2fcfHg/IMG-20260414-115712-238.jpg" alt="Charak Puja 2026 – 1" loading="lazy"><span>Charak Puja 2026 – 1</span><i class="dlmini" role="button" tabindex="0" aria-label="Download photo">⬇</i></button>
@@ -107,8 +120,15 @@
               <button class="photo" data-caption="Charak Puja 2026 – 14" data-medium="https://i.ibb.co/4ZkfGFz7/IMG-20260412-095449-870.jpg" data-full="https://i.ibb.co/tMRhtHg4/IMG-20260412-095449-870.jpg" data-name="IMG-20260412-095449-870.jpg"><img src="https://i.ibb.co/4ZkfGFz7/IMG-20260412-095449-870.jpg" alt="Charak Puja 2026 – 14" loading="lazy"><span>Charak Puja 2026 – 14</span><i class="dlmini" role="button" tabindex="0" aria-label="Download photo">⬇</i></button>
             </div>
           </div>
-          <div class="album-view" id="photos-cultural" hidden>
-            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+          <div class="album-view" id="photos-durga" data-parent="f-durga" hidden>
+            <button class="back" type="button"><span data-en="← Back" data-bn="← ফিরে যান">← Back</span></button>
+            <h2 data-en="Durga Puja 2025" data-bn="দুর্গা পুজো ২০২৫">Durga Puja 2025</h2>
+            <div class="gallery">
+              <button class="photo" data-caption="Durga Puja"><img src="photo1.jpg" alt="Durga Puja" loading="lazy"><span>Durga Puja</span></button>
+            </div>
+          </div>
+          <div class="album-view" id="photos-cultural" data-parent="root" hidden>
+            <button class="back" type="button"><span data-en="← Back" data-bn="← ফিরে যান">← Back</span></button>
             <h2 data-en="Event Photos" data-bn="অনুষ্ঠানের ছবি">Event Photos</h2>
             <div class="gallery">
               <button class="photo" data-caption="Event Photos"><img src="photo4.jpg" alt="Event Photos" loading="lazy"><span>Event Photos</span></button>
@@ -129,8 +149,8 @@
           </div>
 
           <!-- Step 2: all videos inside the album. To add a video, copy one <article class="video"> line and paste your YouTube ID. -->
-          <div class="album-view" id="videos-durga" hidden>
-            <button class="back" type="button"><span data-en="← Back to albums" data-bn="← অ্যালবামে ফিরুন">← Back to albums</span></button>
+          <div class="album-view" id="videos-durga" data-parent="root" hidden>
+            <button class="back" type="button"><span data-en="← Back" data-bn="← ফিরে যান">← Back</span></button>
             <h2 data-en="Durga Puja Highlights" data-bn="দুর্গা পুজো হাইলাইটস">Durga Puja Highlights</h2>
             <div class="gallery videos">
               <article class="video" data-youtube="MpTbrvRq59M"><div class="thumb"><span class="play">▶</span></div><h3>Durga Puja Highlights</h3></article>

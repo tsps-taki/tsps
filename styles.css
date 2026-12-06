@@ -332,3 +332,6 @@ html[data-theme="dark"] .dev-box h2{color:#c9aaf0}
 .photo .dlmini:hover{background:var(--gold)}
 .lb-dl{margin-top:.9rem;background:var(--gold);color:var(--teal-d);border:0;font:600 .95rem 'Open Sans','Noto Sans Bengali',sans-serif;padding:.7rem 1.4rem;cursor:pointer}
 .lb-dl:hover{background:#fff}
+
+/* ===== Folder levels ===== */
+.album-view .albums{margin-top:.4rem}
