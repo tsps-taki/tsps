@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!fields.map(check).every(Boolean)) { status.textContent = "Please fix the highlighted fields."; status.className = "fail"; return; }
     const d = Object.fromEntries(new FormData(form));
     if (d._gotcha) return;
+    try { sessionStorage.setItem("memberDraft", JSON.stringify({ name: d.name, phone: d.phone, address: d.address })); } catch (e) {}
 
     if (!JOIN_ENDPOINT) {
       const body = `New membership request\n\nName: ${d.name}\nPhone: ${d.phone}\nAddress: ${d.address}\nWhatsApp: ${d.whatsapp}\nGender: ${d.gender}\nDate of birth: ${d.date_of_birth}\nPIN code: ${d.pincode}\nBlood group: ${d.blood_group}`;
